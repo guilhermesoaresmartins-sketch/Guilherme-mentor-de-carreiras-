@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mentor de Carreiras</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Mentor de Carreiras</h1>
+    <button id="btn-reiniciar" class="link" hidden>Apagar meus dados</button>
+  </header>
+
+  <section id="boas-vindas" class="pagina">
+    <h2>Antes de conversar, preciso te conhecer um pouco</h2>
+    <p class="apoio">Cinco respostas rápidas. Elas ficam salvas só neste navegador e servem para o plano e os conselhos fazerem sentido pra você.</p>
+    <form id="form-perfil">
+      <label>Como posso te chamar?
+        <input name="nome" required maxlength="30" autocomplete="given-name">
+      </label>
+      <label>Em que área você quer trabalhar?
+        <select name="area" required></select>
+      </label>
+      <label>Onde você está hoje nessa área?
+        <select name="nivel" required>
+          <option value="iniciante">Começando do zero</option>
+          <option value="intermediario">Já sei o básico e fiz alguns projetos</option>
+          <option value="avancado">Tenho experiência e quero crescer ou mudar de rumo</option>
+        </select>
+      </label>
+      <label>Quantas horas por semana você consegue dedicar?
+        <select name="horas" required>
+          <option value="3">Até 3 horas</option>
+          <option value="6" selected>Cerca de 6 horas</option>
+          <option value="12">Cerca de 12 horas</option>
+          <option value="20">20 horas ou mais</option>
+        </select>
+      </label>
+      <label>Qual é o seu objetivo principal?
+        <select name="objetivo" required>
+          <option value="emprego">Conseguir um emprego ou estágio</option>
+          <option value="freela">Fazer trabalhos por conta própria</option>
+          <option value="crescer">Crescer ou ganhar mais na área em que já estou</option>
+        </select>
+      </label>
+      <button type="submit" class="principal">Montar meu plano</button>
+    </form>
+  </section>
+
+  <main id="app" class="app" hidden>
+    <section class="conversa" aria-label="Conversa com o mentor">
+      <div id="mensagens" class="mensagens" aria-live="polite"></div>
+      <div id="sugestoes" class="sugestoes"></div>
+      <form id="form-chat" class="entrada">
+        <input id="campo" placeholder="Escreva sua dúvida" autocomplete="off" aria-label="Sua mensagem">
+        <button type="submit" class="principal">Enviar</button>
+      </form>
+    </section>
+
+    <aside class="plano" aria-label="Plano de 90 dias">
+      <h2>Plano de 90 dias</h2>
+      <p id="resumo-perfil" class="apoio"></p>
+      <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso do plano">
+        <div id="barra-preenchida"></div>
+      </div>
+      <p id="texto-progresso" class="apoio"></p>
+      <div id="lista-plano"></div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
